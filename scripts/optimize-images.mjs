@@ -43,6 +43,9 @@ for (const name of ['8qpp-a5', '8matte-a5', '8qpp-a4', 'iqro-bw-3', 'juzamma']) 
 await webp('img/hero.png', 'img/hero.webp', { width: 847, quality: 82 });
 await webp('img/hero-mobile.png', 'img/hero-mobile.webp', { width: 720, quality: 75 });
 
+// Shop hero banner (LCP element on /shop). Original stays as fallback.
+await webp('img/banner_desktop.jpg', 'img/banner_desktop.webp', { width: 1200, quality: 80 });
+
 // Partner logos displayed at 32-40px tall.
 await webp('img/sss.png', 'img/sss-sm.webp', { width: 320, quality: 85 });
 await webp('img/kamilpustaka.png', 'img/kamilpustaka-sm.webp', { width: 256, quality: 85 });

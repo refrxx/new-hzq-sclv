@@ -840,7 +840,7 @@ function initProductDetail() {
             thumbGallery.innerHTML = product.images.map((imgSrc, idx) => `
                 <div id="thumb-${idx}" class="thumb-item flex-shrink-0 w-16 sm:w-20 cursor-pointer aspect-square rounded-md overflow-hidden border transition-all ${idx === 0 ? 'border-brand-blue' : 'border-transparent opacity-60 hover:opacity-100'}"
                      onclick="changeMainImage(${idx}, '${imgSrc}')">
-                    <img src="${imgSrc}" class="w-full h-full object-cover">
+                    <img src="${imgSrc}" alt="Gambar ${idx + 1} ${product.name}" class="w-full h-full object-cover">
                 </div>
             `).join('');
         }
@@ -2094,7 +2094,7 @@ function renderCart() {
                     <span class="material-symbols-outlined text-[0.9rem]">edit</span>ubah
                 </button>
                 <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm shrink-0 border border-slate-100 dark:border-slate-700">
-                    <img src="${item.coverImg || item.img}" class="w-full h-full object-cover">
+                    <img src="${item.coverImg || item.img}" alt="${item.name}" class="w-full h-full object-cover">
                 </div>
                 <div class="flex-1 w-full">
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white leading-tight">${item.name}</h3>

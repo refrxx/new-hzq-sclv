@@ -3,6 +3,48 @@
     --sans-font: 'DM Sans', sans-serif;
 }
 
+/* Ikon Material Symbols di-host lokal (subset sesuai ikon yang dipakai). */
+@font-face {
+    font-family: 'Material Symbols Local';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/material-symbols-outlined.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Material Symbols Filled';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/material-symbols-filled.woff2') format('woff2');
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Local', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Varian terisi memakai subset FILL=1 yang terpisah. */
+.material-symbols-outlined[style*="FILL' 1"],
+.pd-heart.active .material-symbols-outlined,
+.flash-bolt,
+#pd-flash-banner .material-symbols-outlined {
+    font-family: 'Material Symbols Filled', sans-serif;
+}
+
 /* Semua transisi lebih cepat */
 .duration-300 { transition-duration: 150ms !important; }
 
@@ -443,7 +485,7 @@ html.lenis body {
     align-items: flex-end;
 }
 
-.testi-info h4 {
+.testi-info h3 {
     font-weight: 700;
     font-size: 0.9rem;
 }
@@ -462,7 +504,7 @@ html.lenis body {
 }
 
 .platform-shopee {
-    background: #ee4d2d;
+    background: #d0011b;
     color: white;
 }
 
@@ -472,7 +514,7 @@ html.lenis body {
 }
 
 .platform-wa {
-    background: #25d366;
+    background: #12833f;
     color: white;
 }
 
@@ -1272,8 +1314,8 @@ footer a {
     align-items: center;
     padding: 3px 9px;
     border-radius: 9999px;
-    background: #ff0707;
-    color: rgb(255, 229, 229);
+    background: #c81e1e;
+    color: #ffffff;
     font-size: 0.85rem;
     font-weight: 800;
     line-height: 1.2;
@@ -1369,7 +1411,7 @@ footer a {
 }
 
 .pd-info-muted {
-    color: #64748b;
+    color: #475569;
 }
 
 .dark .pd-info-muted {
@@ -1381,7 +1423,7 @@ footer a {
     padding: 10px 2px 12px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #94a3b8;
+    color: #64748b;
     background: transparent;
     border: 0;
     cursor: pointer;
@@ -1389,7 +1431,7 @@ footer a {
 }
 
 .dark .pd-tab-btn {
-    color: #64748b;
+    color: #94a3b8;
 }
 
 .pd-tab-btn.active {
