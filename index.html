@@ -272,8 +272,9 @@
                 <!-- Mockup + callout (PNG diisi manual di /img/hero/) -->
                 <div class="hero-mockup relative w-full max-w-[860px] mt-10 lg:mt-6 animate-fade-in-up">
                     <picture>
-                        <source media="(max-width: 767px)" srcset="img/hero-mobile.png">
-                        <img src="img/hero.png" width="847" height="444" fetchpriority="high"
+                        <source type="image/webp" media="(max-width: 767px)" srcset="img/hero-mobile.webp">
+                        <source type="image/webp" srcset="img/hero.webp">
+                        <img src="img/hero.png" width="847" height="444" fetchpriority="high" decoding="async"
                             alt="Tampilan toko Hamzah Quran di HP dan desktop" class="w-full h-auto mx-auto">
                     </picture>
                 </div>
@@ -811,7 +812,7 @@
                     </div>
 
                     <div data-tip="PT Syari Sentra Solusi" class="bank-tile group transition-transform duration-500 hover:scale-110">
-                        <img src="img/sss.png" alt="Syari Sentra Solusi"
+                        <img src="img/sss-sm.webp" alt="Syari Sentra Solusi" width="320" height="168"
                             class="h-8 md:h-10 w-auto object-contain dark:brightness-0 dark:invert">
                     </div>
                     
@@ -821,7 +822,7 @@
                     </div>
                     
                     <div data-tip="PT Kamil Pustaka Abadi" class="bank-tile group transition-transform duration-500 hover:scale-110">
-                        <img src="img/kamilpustaka.png" alt="Kamil Pustaka"
+                        <img src="img/kamilpustaka-sm.webp" alt="Kamil Pustaka" width="256" height="103"
                             class="h-6 md:h-8 w-auto object-contain dark:brightness-0 dark:invert">
                     </div>
                 </div>
