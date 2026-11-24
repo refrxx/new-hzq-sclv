@@ -31,9 +31,22 @@
                     n.callMethod.apply(n, arguments) : n.queue.push(arguments)
             };
             if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-            n.queue = []; t = b.createElement(e); t.async = !0;
-            t.src = v; s = b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t, s)
+            n.queue = [];
+            var loaded = false;
+            function load() {
+                if (loaded) return;
+                loaded = true;
+                t = b.createElement(e); t.async = !0;
+                t.src = v; s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s);
+            }
+            f.addEventListener('DOMContentLoaded', function () {
+                if ('requestIdleCallback' in f) f.requestIdleCallback(load, { timeout: 1500 });
+                else f.setTimeout(load, 1500);
+            });
+            ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (type) {
+                f.addEventListener(type, load, { once: true, passive: true });
+            });
         }(window, document, 'script',
             'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '1767415744634833');
@@ -176,7 +189,7 @@
     </main>
 
     <script src="catalog.js"></script>
-    <script src="script.js"></script>
+    <script src="assets/script.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const container = document.getElementById('featured-products-bio');
