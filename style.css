@@ -467,7 +467,7 @@ html.lenis body {
 }
 
 .platform-tokopedia {
-    background: #03ac0e;
+    background: #087f0a;
     color: white;
 }
 
@@ -920,6 +920,20 @@ input[type="radio"] {
     footer .text-xs {
         font-size: 15px;
     }
+}
+
+/* Kontras teks footer di atas #0055AA (target >= 4.5:1) */
+footer span.opacity-60,
+footer p.opacity-60,
+footer p.text-white\/60 {
+    opacity: 1;
+    color: #dbeafe;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* ===== Tooltip logo metode pembayaran (footer) ===== */

@@ -410,8 +410,8 @@ function productCardTemplate(p, opts = {}) {
 
     const discountRow = discount > 0
         ? `<div class="mt-1 flex items-center gap-2">
-                    <span class="text-[11px] sm:text-xs text-slate-400 line-through">${p.priceCrt}</span>
-                    <span class="bg-red-500 text-white text-[10px] sm:text-[11px] font-bold rounded-full px-2 py-0.5">-${discount}%</span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 line-through">${p.priceCrt}</span>
+                    <span class="bg-red-600 text-white text-[10px] sm:text-[11px] font-bold rounded-full px-2 py-0.5">-${discount}%</span>
                 </div>`
         : '';
 
@@ -428,7 +428,7 @@ function productCardTemplate(p, opts = {}) {
 
     return `<a href="/product-detail?id=${p.id}"
         class="group flex flex-col h-full rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-shadow hover:shadow-xl ${opts.className || ''}"
-        style="${opts.style || ''}" aria-label="Lihat detail ${p.name}">
+        style="${opts.style || ''}">
         <div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-800">
             <img src="${p.img}" alt="${p.name}" loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${p.soldOut ? 'grayscale opacity-60' : ''}">
