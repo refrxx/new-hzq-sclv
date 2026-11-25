@@ -460,9 +460,9 @@
     </div>
 
     
-    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-    <script src="catalog.js"></script>
-    <script src="assets/script.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="assets/catalog.min.js" defer></script>
+    <script src="assets/script.min.js" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded',function(){
         var t=document.getElementById('theme-toggle');if(t){t.addEventListener('click',function(){var e=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',e);localStorage.setItem('theme',e?'dark':'light')})}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vercel dev",
     "build:css": "tailwindcss -i tailwind.css -o assets/tailwind.min.css --minify && cleancss -o assets/style.min.css style.css",
-    "build:js": "terser script.js -o assets/script.min.js --compress --mangle"
+    "build:js": "terser catalog.js -o assets/catalog.min.js --compress --mangle && terser script.js -o assets/script.min.js --compress --mangle"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
