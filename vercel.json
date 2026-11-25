@@ -10,6 +10,26 @@
             "maxDuration": 30
         }
     },
+    "headers": [
+        { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+        { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+        { "source": "/(.*)\\.(css|js|mjs|woff|woff2|svg|png|jpe?g|webp|ico)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+        { "source": "/", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/index", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/shop", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/product-detail", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/cart", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/cara-order", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/bulk-order", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/cover", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/link", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/lp-8blok", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/lp-hafazan", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/personalize", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/pesanan-saya", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/reseller", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+        { "source": "/thank-you", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+    ],
     "redirects": [
         { "source": "/produk", "destination": "/shop", "permanent": true },
         { "source": "/produk.html", "destination": "/shop", "permanent": true }
