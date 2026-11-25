@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Personalisasi Al-Quran - Hamzah Quran</title>
+    <meta name="description" content="Personalisasi Al Quran custom sesuai nama, cover, dan ukuran favorit Anda di Hamzah Quran.">
     <link rel="icon" type="image/svg+xml" href="img/hamzah-favico.svg">
 
     
@@ -231,20 +232,20 @@
                         
                         <div
                             class="w-20 h-20 lg:w-full lg:h-auto lg:aspect-square rounded-2xl lg:rounded-3xl overflow-hidden bg-slate-50 dark:bg-slate-800 lg:mb-6 shadow-sm lg:shadow-lg border border-slate-100 dark:border-slate-800 shrink-0 transition-all">
-                            <img id="personalize-product-img" src="" class="w-full h-full object-cover">
+                            <img id="personalize-product-img" alt="" src="" class="w-full h-full object-cover">
                         </div>
 
                         
                         <div class="flex-1 space-y-1 lg:space-y-4">
                             <div id="personalize-product-category"
-                                class="text-brand-blue dark:text-brand-gold font-bold tracking-[0.2em] uppercase text-[0.6rem] lg:text-[0.65rem] opacity-70">
+                                class="text-brand-blue dark:text-brand-gold font-bold tracking-[0.2em] uppercase text-[0.6rem] lg:text-[0.65rem] opacity-100">
                                 CATEGORY</div>
                             <h2 id="personalize-product-name"
                                 class="text-lg lg:text-3xl font-display font-semibold text-slate-900 dark:text-white leading-tight">
                                 Product Name</h2>
                             <div
                                 class="flex items-center justify-between lg:pt-4 lg:border-t border-slate-100 dark:border-slate-800">
-                                <span class="hidden lg:inline text-slate-400 font-medium text-sm">Harga</span>
+                                <span class="hidden lg:inline text-slate-500 font-medium text-sm">Harga</span>
                                 <span id="personalize-product-price"
                                     class="text-lg lg:text-2xl font-black text-brand-blue dark:text-brand-gold">Rp0</span>
                             </div>
@@ -276,7 +277,7 @@
                         <input type="text" id="custom-name-input" placeholder="Tulis nama Anda (Contoh: Ahmad Zaki)"
                             maxlength="50"
                             class="w-full px-6 py-5 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white font-bold text-xl placeholder:text-[16px] placeholder:font-medium placeholder:text-base dark:placeholder:text-slate-600 focus:border-brand-blue dark:focus:border-brand-gold focus:ring-8 focus:ring-brand-blue/5 dark:focus:ring-brand-gold/5 outline-none transition-all">
-                        <div class="mt-4 flex items-start gap-2 text-sm text-slate-400">
+                        <div class="mt-4 flex items-start gap-2 text-sm text-slate-500">
                             <span class="material-symbols-outlined text-[1.1rem] mt-0.5">info</span>
                             <p>Nama ini akan dicetak langsung pada cover Al-Quran. Mohon pastikan ejaan sudah benar
                                 (Maksimal 50 karakter).</p>
@@ -287,7 +288,7 @@
                         
                         <div>
                             <label for="custom-note-input"
-                                class="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">
+                                class="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">
                                 <span class="material-symbols-outlined text-[1.1rem]">edit_note</span>
                                 Ucapan / Note (Opsional)
                             </label>
@@ -298,13 +299,13 @@
                         
                         <div>
                             <label for="custom-font-input"
-                                class="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">
+                                class="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">
                                 <span class="material-symbols-outlined text-[1.1rem]">font_download</span>
                                 Request Font (Opsional)
                             </label>
                             <input type="text" id="custom-font-input" placeholder="Contoh: Arial, Italic, Bold..."
                                 class="w-full px-5 py-4 rounded-xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white font-medium text-lg placeholder:text-base focus:border-brand-blue dark:focus:border-brand-gold outline-none transition-all">
-                            <p class="mt-3 text-[0.75rem] text-slate-400">Berikan instruksi gaya tulisan jika ada
+                            <p class="mt-3 text-[0.75rem] text-slate-500">Berikan instruksi gaya tulisan jika ada
                                 keinginan khusus.</p>
                         </div>
                     </div>
@@ -362,7 +363,7 @@
                 </button>
             </div>
             <div class="flex gap-3 px-4 pb-0 pt-4">
-                <a href="javascript:void(0)" onclick="history.back()"
+                <a href="/" onclick="history.back(); return false;"
                     class="flex items-center justify-center w-14 h-14 bg-slate-100 dark:bg-slate-800 rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-all active:scale-95">
                     <span class="material-symbols-outlined">arrow_back</span>
                 </a>
