@@ -424,6 +424,12 @@
         };
     }
 
+    // Fase 1: path aset browser -> WebP sibling. File JPG/PNG asli tetap
+    // dipakai api/og.js (satori tidak mendukung WebP).
+    function assetSrc(src) {
+        return typeof src === 'string' ? src.replace(/\.(jpe?g|png)$/i, '.webp') : src;
+    }
+
     root.HQ_CATALOG = {
         GLOBAL_PRODUCTS: GLOBAL_PRODUCTS,
         PRODUCT_SOCIAL_PROOF: PRODUCT_SOCIAL_PROOF,
@@ -441,5 +447,6 @@
         isFlashSaleActive: isFlashSaleActive,
         flashDiscountRate: flashDiscountRate,
         roundFlashPrice: roundFlashPrice,
+        assetSrc: assetSrc,
     };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

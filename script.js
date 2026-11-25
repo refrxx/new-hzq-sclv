@@ -9,6 +9,7 @@ const productCheapestPrice = CATALOG.productCheapestPrice;
 const VARIANT_OPTIONS = CATALOG.VARIANT_OPTIONS || {};
 const variantPriceStr = CATALOG.variantPriceStr;
 const computeDetailPricing = CATALOG.computeDetailPricing;
+const assetSrc = CATALOG.assetSrc || ((src) => src);
 const getFlashSaleInfo = CATALOG.getFlashSaleInfo || (() => ({ active: false, event: null }));
 const isFlashSaleActive = CATALOG.isFlashSaleActive || (() => false);
 const flashDiscountRate = CATALOG.flashDiscountRate || (() => 0);
@@ -430,7 +431,7 @@ function productCardTemplate(p, opts = {}) {
         class="group flex flex-col h-full rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-shadow hover:shadow-xl ${opts.className || ''}"
         style="${opts.style || ''}">
         <div class="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-800">
-            <img src="${p.img}" alt="${p.name}" loading="lazy"
+            <img src="${assetSrc(p.img)}" alt="${p.name}" loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${p.soldOut ? 'grayscale opacity-60' : ''}">
             ${flashBadge}
             ${soldOutOverlay}
@@ -610,7 +611,7 @@ function initCoverKatalog() {
         coverGrid.innerHTML = filtered.map((c, idx) => `
             <div class="cover-card group bg-white dark:bg-slate-900 rounded-xl p-1 mb-1 transition-all cursor-zoom-in">
                 <div class="bg-slate-50 dark:bg-slate-800 aspect-[3/4] rounded-xl overflow-hidden mb-2 relative">
-                    <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="${assetSrc(c.img)}" alt="${c.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                 </div>
                 <div class="px-2 pb-2">
                     <span class="text-[0.65rem] font-bold text-brand-blue dark:text-brand-gold text-center uppercase tracking-wider mb-1 block">${c.category}</span>
@@ -775,7 +776,7 @@ function initProductDetail() {
             voucherBanner.title = `Voucher XTRA ${getVoucherLabel(productVoucher)}`;
         }
 
-        setEl('main-image', product.img, 'src');
+        setEl('main-image', assetSrc(product.img), 'src');
         setEl('wa-link', `https://wa.me/6285155060816?text=${encodeURIComponent(product.wa)}`, 'href');
         setEl('wa-link-mobile', `https://wa.me/6285155060816?text=${encodeURIComponent(product.wa)}`, 'href');
         setEl('shopee-link', product.shopee, 'href');
@@ -839,8 +840,8 @@ function initProductDetail() {
             thumbGallery.className = "flex overflow-x-auto gap-1 pb-0 lg:pb-2 scrollbar-hide px-1 mt-1";
             thumbGallery.innerHTML = product.images.map((imgSrc, idx) => `
                 <div id="thumb-${idx}" class="thumb-item flex-shrink-0 w-16 sm:w-20 cursor-pointer aspect-square rounded-md overflow-hidden border transition-all ${idx === 0 ? 'border-brand-blue' : 'border-transparent opacity-60 hover:opacity-100'}"
-                     onclick="changeMainImage(${idx}, '${imgSrc}')">
-                    <img src="${imgSrc}" alt="Gambar ${idx + 1} ${product.name}" class="w-full h-full object-cover">
+                     onclick="changeMainImage(${idx}, '${assetSrc(imgSrc)}')">
+                    <img src="${assetSrc(imgSrc)}" alt="Gambar ${idx + 1} ${product.name}" class="w-full h-full object-cover">
                 </div>
             `).join('');
         }
@@ -1122,7 +1123,7 @@ function changeMainImage(idx, src) {
     // Smooth transition effect
     mainImg.style.opacity = '0.5';
     setTimeout(() => {
-        mainImg.src = src;
+        mainImg.src = assetSrc(src);
         mainImg.style.opacity = '1';
     }, 150);
 
@@ -1144,7 +1145,7 @@ function changeMainImage(idx, src) {
     const lbImg = document.getElementById('lightbox-img');
     const lbCounter = document.getElementById('lightbox-counter');
     if (lightbox && !lightbox.classList.contains('pointer-events-none')) {
-        lbImg.src = src;
+        lbImg.src = assetSrc(src);
         lbCounter.textContent = `${activeIdx + 1} / ${currentProductData.images.length}`;
     }
 }
@@ -1156,7 +1157,7 @@ function openLightbox() {
 
     if (!lightbox || !currentProductData) return;
 
-    lbImg.src = currentProductData.images[activeIdx];
+    lbImg.src = assetSrc(currentProductData.images[activeIdx]);
     lbCounter.textContent = `${activeIdx + 1} / ${currentProductData.images.length}`;
 
     lightbox.classList.add('active');
@@ -1434,7 +1435,7 @@ function initPersonalizationPage() {
         const toNum = v => parseInt(String(v).replace(/[^\d]/g, ''), 10) || 0;
         const priceAfterVoucher = str => formatRupiah(flashNetPrice(product, Math.max(0, toNum(str) - voucher)));
 
-        setEl('personalize-product-img', product.img, 'src');
+        setEl('personalize-product-img', assetSrc(product.img), 'src');
         setEl('personalize-product-name', product.name);
         setEl('personalize-product-category', product.category);
         setEl('personalize-product-price', priceAfterVoucher((binding && product.bindings && product.bindings[binding]) ? product.bindings[binding] : variantPriceStr(product, 'priceWa', quranType)));
@@ -1613,7 +1614,7 @@ function renderModalCoverGrid() {
         const showPreview = !!document.getElementById('cover-preview');
         const previewBtn = showPreview
             ? `<button type="button" class="cover-preview-btn" title="Lihat gambar penuh"
-                   data-cover-src="${c.img}"
+                   data-cover-src="${assetSrc(c.img)}"
                    onclick="event.stopPropagation(); openCoverPreview(this.dataset.coverSrc)">
                    <span class="material-symbols-outlined">zoom_in</span>
                </button>`
@@ -1625,7 +1626,7 @@ function renderModalCoverGrid() {
                     <span class="material-symbols-outlined text-[0.9rem]">check</span>
                 </div>
                 <div class="aspect-[3/4] relative bg-slate-100 dark:bg-slate-800">
-                    <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover">
+                    <img src="${assetSrc(c.img)}" alt="${c.name}" class="w-full h-full object-cover">
                     ${previewBtn}
                 </div>
                 <div class="p-2 bg-white dark:bg-slate-900">
@@ -1644,7 +1645,7 @@ function selectModalCover(coverId) {
     const preview = document.getElementById('selected-cover-preview');
     if (preview && cover) {
         preview.classList.remove('hidden');
-        document.getElementById('selected-cover-img').src = cover.img;
+        document.getElementById('selected-cover-img').src = assetSrc(cover.img);
         document.getElementById('selected-cover-name').textContent = cover.name;
         document.getElementById('selected-cover-category').textContent = cover.category;
     }
@@ -1746,7 +1747,7 @@ function openQuranPickerModal(productId, variants) {
                    onclick="selectQuranType('${key}')">
                 <input type="radio" name="quran-type" value="${key}" class="sr-only">
                 <div class="aspect-[16/7] relative bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <img src="${opt.img}" alt="${opt.label}" class="w-full h-full object-cover">
+                  <img src="${assetSrc(opt.img)}" alt="${opt.label}" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex items-center px-5">
                     <span class="text-white font-display font-black text-2xl">${opt.label}</span>
                   </div>
@@ -2094,7 +2095,7 @@ function renderCart() {
                     <span class="material-symbols-outlined text-[0.9rem]">edit</span>ubah
                 </button>
                 <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm shrink-0 border border-slate-100 dark:border-slate-700">
-                    <img src="${item.coverImg || item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                    <img src="${assetSrc(item.coverImg || item.img)}" alt="${item.name}" class="w-full h-full object-cover">
                 </div>
                 <div class="flex-1 w-full">
                     <h3 class="font-bold text-lg text-slate-900 dark:text-white leading-tight">${item.name}</h3>
@@ -3154,7 +3155,7 @@ function renderShippingOptions(rates) {
         label.innerHTML = `
             <input type="radio" name="shipping-courier" value="${idx}"
                 class="accent-brand-blue w-4 h-4 flex-shrink-0">
-            ${logo ? `<img src="${logo}" alt="${company}" class="w-auto h-7 object-contain flex-shrink-0">` : ''}
+            ${logo ? `<img src="${assetSrc(logo)}" alt="${company}" class="w-auto h-7 object-contain flex-shrink-0">` : ''}
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">${service}</p>
                 <p class="text-xs text-slate-400">${est}</p>
@@ -3438,7 +3439,7 @@ function openCoverPreview(src) {
     const preview = document.getElementById('cover-preview');
     const img = document.getElementById('cover-preview-img');
     if (!preview || !img) return;
-    img.src = src;
+    img.src = assetSrc(src);
     preview.classList.add('active');
     document.body.style.overflow = 'hidden';
 }
