@@ -257,7 +257,9 @@
                 <!-- Mockup + callout (PNG diisi manual di /img/hero/) -->
                 <div class="hero-mockup relative w-full max-w-[860px] mt-10 lg:mt-6 animate-fade-in-up">
                     <picture>
-                        <source type="image/webp" media="(max-width: 767px)" srcset="img/hero-mobile.webp">
+                        <source type="image/webp" media="(max-width: 767px)"
+                            srcset="img/hero-mobile-366.webp 366w, img/hero-mobile-540.webp 540w, img/hero-mobile-660.webp 660w, img/hero-mobile.webp 720w"
+                            sizes="(max-width: 767px) calc(100vw - 48px)">
                         <source type="image/webp" srcset="img/hero.webp">
                         <img src="img/hero.png" width="847" height="444" decoding="async"
                             alt="Tampilan toko Hamzah Quran di HP dan desktop" class="w-full h-auto mx-auto">

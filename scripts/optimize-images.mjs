@@ -40,7 +40,12 @@ for (const name of ['8qpp-a5', '8matte-a5', '8qpp-a4', 'iqro-bw-3', 'juzamma']) 
 }
 
 // Hero mockup: mobile source is the heaviest above-the-fold asset.
+// Rendered at ~366px CSS wide (up to ~719px at 767px viewport). Lighthouse
+// emulates DPR 1.75, so a ~660px variant avoids shipping the 720px file there.
 await webp('img/hero.png', 'img/hero.webp', { width: 847, quality: 82 });
+await webp('img/hero-mobile.png', 'img/hero-mobile-366.webp', { width: 366, quality: 75 });
+await webp('img/hero-mobile.png', 'img/hero-mobile-540.webp', { width: 540, quality: 75 });
+await webp('img/hero-mobile.png', 'img/hero-mobile-660.webp', { width: 660, quality: 75 });
 await webp('img/hero-mobile.png', 'img/hero-mobile.webp', { width: 720, quality: 75 });
 
 // Shop hero banner (LCP element on /shop). Original stays as fallback.
