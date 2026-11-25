@@ -168,12 +168,6 @@ function generateOrderId() {
   return `HQ-${yyyy}${mm}${dd}${rand}`;
 }
 
-// Facebook Pixel: Lead event on all WhatsApp link clicks
-document.addEventListener('click', function (e) {
-    var link = e.target.closest('a[href*="wa.me"]');
-    if (link && typeof fbq !== 'undefined') fbq('track', 'Lead');
-});
-
 let selectedCourierPrice = 0;
 let selectedCourierName = '';
 let selectedCourierService = '';
@@ -1362,18 +1356,6 @@ function addToCart(productId, customName, coverId, customNote = '', customFont =
     });
     saveCart();
     showToast(`${product.name} berhasil ditambahkan ke keranjang!`);
-
-    // Facebook Pixel: AddToCart
-    if (typeof fbq !== 'undefined') {
-        fbq('track', 'AddToCart', {
-            content_name: product.name,
-            content_category: product.category,
-            content_ids: [product.id],
-            content_type: 'product',
-            value: parseInt(String(priceWa).replace(/[^\d]/g, ''), 10) || 0,
-            currency: 'IDR'
-        });
-    }
 }
 
 // --- Toast Notification ---
@@ -2417,15 +2399,6 @@ async function initCart() {
                     prevOrders.unshift(xenithOrder);
                     localStorage.setItem('hq_orders', JSON.stringify(prevOrders.slice(0, 5)));
 
-                    if (typeof fbq !== 'undefined') {
-                        fbq('track', 'Purchase', {
-                            value: subtotal,
-                            currency: 'IDR',
-                            contents: cart.map(item => ({ id: item.id, quantity: item.qty })),
-                            content_type: 'product'
-                        });
-                    }
-
                     cart = [];
                     localStorage.setItem('hq_cart', JSON.stringify(cart));
                     updateCartTotalUI();
@@ -2544,19 +2517,6 @@ async function initCart() {
                 });
             } catch (e) {
                 console.error('record-order error:', e);
-            }
-
-            // === FACEBOOK PIXEL ===
-            if (typeof fbq !== 'undefined') {
-                fbq('track', 'Purchase', {
-                    value: subtotal,
-                    currency: 'IDR',
-                    contents: cart.map(item => ({
-                        id: item.id,
-                        quantity: item.qty
-                    })),
-                    content_type: 'product'
-                });
             }
 
             // === KOSONGKAN CART ===
