@@ -612,7 +612,6 @@
     <script src="assets/script.min.js" defer></script>
     <script>
     document.addEventListener('DOMContentLoaded',function(){
-        var t=document.getElementById('theme-toggle');if(t){t.addEventListener('click',function(){var e=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',e);localStorage.setItem('theme',e?'dark':'light')})}
         var h=document.querySelector('.header-sticky');if(h){!function s(){window.scrollY>10?h.classList.add('scrolled'):h.classList.remove('scrolled');window.addEventListener('scroll',s)}()}
         var b=document.getElementById('mobile-menu-button'),m=document.getElementById('mobile-menu');if(b&&m){b.addEventListener('click',function(){m.classList.toggle('hidden')});m.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){m.classList.add('hidden')})})}
     });

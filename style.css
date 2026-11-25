@@ -65,6 +65,12 @@
     -webkit-font-smoothing: antialiased;
 }
 
+/* Utilitas .hidden Tailwind harus menang atas display ikon material di light mode,
+   tapi .dark:inline tetap menang saat .dark aktif. */
+:where(.hidden).material-symbols-outlined {
+    display: none;
+}
+
 /* Varian terisi memakai subset FILL=1 yang terpisah. */
 .material-symbols-outlined[style*="FILL' 1"],
 .pd-heart.active .material-symbols-outlined,

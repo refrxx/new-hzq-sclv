@@ -3346,30 +3346,43 @@ function initScrollToTop() {
     });
 }
 
-// Mobile dark mode toggle
-function initThemeMobile() {
-    const mobileToggle = document.getElementById('theme-toggle-mobile');
-    const mobileKnob = document.getElementById('theme-toggle-mobile-knob');
+// Dark mode toggle: desktop, mobile dropdown, dan bottom sheet memakai satu state
+function initThemeToggle() {
+    const allToggles = [
+        document.getElementById('theme-toggle'),
+        document.getElementById('theme-toggle-mobile'),
+        document.getElementById('theme-toggle-sheet')
+    ].filter(Boolean);
+    if (!allToggles.length) return;
 
-    const updateMobileToggle = () => {
+    const switches = [
+        [document.getElementById('theme-toggle-mobile'), document.getElementById('theme-toggle-mobile-knob')],
+        [document.getElementById('theme-toggle-sheet'), document.getElementById('theme-toggle-sheet-knob')]
+    ].filter(([button, knob]) => button || knob);
+
+    const updateThemeToggle = () => {
         const isDark = document.documentElement.classList.contains('dark');
-        if (mobileToggle) {
-            mobileToggle.style.setProperty('--toggle-bg', isDark ? '#1A5FB4' : '#cbd5e1');
-            mobileToggle.style.background = isDark ? '#1A5FB4' : '#cbd5e1';
-        }
-        if (mobileKnob) {
-            mobileKnob.style.transform = isDark ? 'translateX(1.5rem)' : 'translateX(0.125rem)';
-        }
+        switches.forEach(([button, knob]) => {
+            if (button) {
+                button.style.setProperty('--toggle-bg', isDark ? '#1A5FB4' : '#cbd5e1');
+                button.style.background = isDark ? '#1A5FB4' : '#cbd5e1';
+            }
+            if (knob) {
+                knob.style.transform = isDark ? 'translateX(1.5rem)' : 'translateX(0.125rem)';
+            }
+        });
     };
 
-    mobileToggle?.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.contains('dark');
-        document.documentElement.classList.toggle('dark', !isDark);
-        localStorage.setItem('theme', !isDark ? 'dark' : 'light');
-        updateMobileToggle();
+    allToggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const nextDark = !document.documentElement.classList.contains('dark');
+            document.documentElement.classList.toggle('dark', nextDark);
+            localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            updateThemeToggle();
+        });
     });
 
-    updateMobileToggle();
+    updateThemeToggle();
 }
 
 // Bottom navigation slide-up sheet (separate from the top hamburger dropdown)
@@ -3408,29 +3421,6 @@ function initBottomSheet() {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
     });
-}
-
-// Dark mode switch inside the bottom sheet
-function initSheetThemeToggle() {
-    const toggle = document.getElementById('theme-toggle-sheet');
-    const knob = document.getElementById('theme-toggle-sheet-knob');
-    if (!toggle) return;
-
-    const update = () => {
-        const isDark = document.documentElement.classList.contains('dark');
-        toggle.style.setProperty('--toggle-bg', isDark ? '#1A5FB4' : '#cbd5e1');
-        toggle.style.background = isDark ? '#1A5FB4' : '#cbd5e1';
-        if (knob) knob.style.transform = isDark ? 'translateX(1.5rem)' : 'translateX(0.125rem)';
-    };
-
-    toggle.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.contains('dark');
-        document.documentElement.classList.toggle('dark', !isDark);
-        localStorage.setItem('theme', !isDark ? 'dark' : 'light');
-        update();
-    });
-
-    update();
 }
 
 // Cover image preview overlay (personalize page)
@@ -3476,8 +3466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCustomModal();
     initPersonalizationPage();
     initBulkOrder();
-    initThemeMobile();
+    initThemeToggle();
     initBottomSheet();
-    initSheetThemeToggle();
     initCoverPreview();
 });
