@@ -394,7 +394,7 @@ function productCardTemplate(p, opts = {}) {
     const social = PRODUCT_SOCIAL_PROOF[p.id] || {};
     const metaParts = [];
     if (social.rating) {
-        metaParts.push(`<span class="inline-flex items-center gap-0.5"><span class="material-symbols-outlined text-[0.9rem] text-amber-400 leading-none" style="font-variation-settings: 'FILL' 1">star</span>${social.rating}</span>`);
+        metaParts.push(`<span class="inline-flex items-center gap-0.5"><span class="material-symbols-outlined text-[0.75rem] text-amber-400 leading-none" style="font-variation-settings: 'FILL' 1">star</span>${social.rating}</span>`);
     }
     if (social.sold) {
         metaParts.push(`<span>Terjual ${social.sold}</span>`);
