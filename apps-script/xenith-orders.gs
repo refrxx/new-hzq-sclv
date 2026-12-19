@@ -15,7 +15,7 @@
  * order_id | tanggal | nama | wa | alamat | produk | qty | total | status |
  * xenith_ref | paid_at | payment_url | paid_amount | note | resi
  *
- * Status: PENDING, PAID, EXPIRED, CREATE_FAILED, AMOUNT_MISMATCH
+ * Status: PENDING, PAID, DIPROSES, DIKIRIM, SELESAI, DIBATALKAN, EXPIRED, Abandoned, CREATE_FAILED, AMOUNT_MISMATCH
  */
 
 const SHEET_NAME = 'Orders';
@@ -145,6 +145,34 @@ function doPost(e) {
             tanggal: r[COL.tanggal - 1]
           }
         });
+
+      case 'list':
+        var last = sh.getLastRow();
+        if (last < 2) return out_({ ok: true, orders: [] });
+        var n = Math.min(Number(b.limit) || 300, last - 1);
+        var vals = sh.getRange(last - n + 1, 1, n, HEADERS.length).getValues();
+        var orders = vals.reverse().map(function (r) {
+          var o = {};
+          HEADERS.forEach(function (h, i) {
+            var v = r[i];
+            o[h] = (v instanceof Date) ? v.toISOString() : v;
+          });
+          return o;
+        });
+        return out_({ ok: true, orders: orders });
+
+      case 'update':
+        row = findRow_(sh, b.orderId);
+        if (!row) return out_({ ok: false, error: 'order not found' });
+        if (b.status !== undefined) sh.getRange(row, COL.status).setValue(b.status);
+        if (b.resi !== undefined) sh.getRange(row, COL.resi).setValue(b.resi);
+        if (b.adminNote !== undefined) {
+          var nc = sh.getRange(row, COL.note), nobj = {};
+          try { nobj = JSON.parse(nc.getValue() || '{}'); } catch (x) { nobj = {}; }
+          nobj.admin_note = b.adminNote;
+          nc.setValue(JSON.stringify(nobj));
+        }
+        return out_({ ok: true });
 
       default:
         return out_({ ok: false, error: 'unknown action' });

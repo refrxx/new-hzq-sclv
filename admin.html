@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Order - Hamzah Quran</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f4f6;color:#111827}
+.hide{display:none!important}
+header{background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0;flex:1}
+button,select,input,textarea{font:inherit}
+.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
+.btn.pri{background:#0f766e;border-color:#0f766e;color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.login{max-width:340px;margin:20vh auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 1px 3px #0002}
+.login input{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:10px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:#6b7280}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{padding:9px;border:1px solid #d1d5db;border-radius:8px;background:#fff}.tools input{flex:1;min-width:180px}
+.card{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;cursor:pointer}
+.card:hover{box-shadow:0 1px 4px #0003}
+.id{font-weight:600;font-size:14px}.sub{font-size:13px;color:#4b5563}.tot{font-weight:600;text-align:right}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e5e7eb;font-weight:600}
+.s-PAID,.s-SELESAI{background:#d1fae5;color:#065f46}.s-PENDING,.s-Abandoned,.s-EXPIRED{background:#fef3c7;color:#92400e}
+.s-DIPROSES,.s-DIKIRIM{background:#dbeafe;color:#1e40af}.s-DIBATALKAN,.s-CREATE_FAILED,.s-AMOUNT_MISMATCH{background:#fee2e2;color:#991b1b}
+dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::backdrop{background:#0006}
+dialog label{display:block;font-size:13px;margin:12px 0 4px;color:#374151}
+dialog input,dialog select,dialog textarea{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.kv{font-size:14px;margin:4px 0}.kv b{color:#6b7280;font-weight:500}
+.err{color:#b91c1c;font-size:13px}
+</style>
+</head>
+<body>
+<section id="login" class="login hide">
+  <h2 style="margin:0">Admin Hamzah Quran</h2>
+  <form id="loginForm">
+    <input id="pw" type="password" placeholder="Password admin" autocomplete="current-password" required>
+    <div id="loginErr" class="err"></div>
+    <button class="btn pri" style="width:100%">Masuk</button>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header><h1>Order Hamzah Quran</h1><button class="btn" id="refresh">Muat ulang</button><button class="btn" id="logout">Keluar</button></header>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Cari order ID / nama / WA / produk / resi">
+      <select id="fStatus"><option value="">Semua status</option></select>
+    </div>
+    <div id="list"></div>
+    <p id="empty" class="sub hide">Tidak ada order.</p>
+  </div>
+</section>
+
+<dialog id="dlg">
+  <div id="detail"></div>
+  <label for="status">Status</label><select id="status"></select>
+  <label for="resi">Nomor resi</label><input id="resi" placeholder="Isi nomor resi">
+  <label for="anote">Catatan admin</label><textarea id="anote" rows="2"></textarea>
+  <div id="saveErr" class="err"></div>
+  <div class="row"><a id="wa" class="btn" target="_blank" rel="noopener">Chat WA</a><button class="btn" id="cancel" type="button">Tutup</button><button class="btn pri" id="save" type="button">Simpan</button></div>
+</dialog>
+
+<script>
+const STATUSES=['PENDING','PAID','DIPROSES','DIKIRIM','SELESAI','DIBATALKAN','EXPIRED','Abandoned','CREATE_FAILED','AMOUNT_MISMATCH'];
+const $=id=>document.getElementById(id);
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+let orders=[],cur=null;
+
+async function api(path,opt){const r=await fetch(path,{credentials:'same-origin',...opt});const j=await r.json().catch(()=>({}));if(r.status===401)throw Object.assign(new Error('unauthorized'),{auth:true});if(!r.ok)throw new Error(j.error||'Error');return j}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+
+function show(authed){$('login').classList.toggle('hide',authed);$('app').classList.toggle('hide',!authed)}
+function noteOf(o){try{return JSON.parse(o.note||'{}')}catch(e){return {}}}
+function fmtDate(v){return v?new Date(v).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'-'}
+
+async function load(){
+  try{orders=(await api('/api/admin-orders')).orders;show(true);render()}
+  catch(e){if(e.auth)show(false);else alert(e.message)}
+}
+
+function render(){
+  const q=$('q').value.toLowerCase(),fs=$('fStatus').value;
+  const rows=orders.filter(o=>(!fs||o.status===fs)&&(!q||[o.order_id,o.nama,o.wa,o.produk,o.resi].join(' ').toLowerCase().includes(q)));
+  const count=s=>orders.filter(o=>o.status===s).length;
+  const paidSum=orders.filter(o=>['PAID','DIPROSES','DIKIRIM','SELESAI'].includes(o.status)).reduce((s,o)=>s+Number(o.total||0),0);
+  const stats=[['Total order',orders.length],['Perlu diproses',count('PAID')],['Dikirim',count('DIKIRIM')],['Pending',count('PENDING')],['Omzet terbayar',rp(paidSum)]];
+  $('stats').replaceChildren(...stats.map(([l,v])=>{const d=document.createElement('div');d.className='stat';const b=document.createElement('b');b.textContent=v;const s=document.createElement('span');s.textContent=l;d.append(b,s);return d}));
+  const el=rows.map(o=>{
+    const c=document.createElement('div');c.className='card';
+    const a=document.createElement('div');const id=document.createElement('div');id.className='id';id.textContent=o.order_id;
+    const sub=document.createElement('div');sub.className='sub';sub.textContent=`${o.nama} · ${fmtDate(o.tanggal)} · ${o.produk}`;a.append(id,sub);
+    const r=document.createElement('div');r.className='tot';r.textContent=rp(o.total);
+    const bd=document.createElement('span');bd.className='badge s-'+o.status;bd.textContent=o.status;const bw=document.createElement('div');bw.append(bd);r.append(bw);
+    c.append(a,r);c.onclick=()=>open(o);return c});
+  $('list').replaceChildren(...el);$('empty').classList.toggle('hide',rows.length>0);
+}
+
+function open(o){
+  cur=o;const n=noteOf(o);const d=$('detail');d.replaceChildren();
+  const h=document.createElement('h3');h.style.margin='0 0 8px';h.textContent=o.order_id;d.append(h);
+  [['Nama',o.nama],['WA',o.wa],['Alamat',o.alamat],['Produk',o.produk],['Qty',o.qty],['Total',rp(o.total)],['Kurir',n.courier||'-'],['Tipe',n.type||'online'],['Tanggal',fmtDate(o.tanggal)],['Dibayar',o.paid_at?fmtDate(o.paid_at):'-']].forEach(([k,v])=>{
+    const p=document.createElement('div');p.className='kv';const b=document.createElement('b');b.textContent=k+': ';p.append(b,document.createTextNode(String(v)));d.append(p)});
+  const sel=$('status');sel.replaceChildren(...STATUSES.map(s=>{const op=new Option(s,s);return op}));
+  if(!STATUSES.includes(o.status))sel.append(new Option(o.status,o.status));
+  sel.value=o.status;$('resi').value=o.resi||'';$('anote').value=n.admin_note||'';$('saveErr').textContent='';
+  const w=String(o.wa||'').replace(/\D/g,'').replace(/^0/,'62');$('wa').href='https://wa.me/'+w;
+  $('dlg').showModal();
+}
+
+$('save').onclick=async()=>{
+  const b={orderId:cur.order_id,status:$('status').value,resi:$('resi').value,adminNote:$('anote').value};
+  try{$('save').disabled=true;await post('/api/admin-orders',b);
+    cur.status=b.status;cur.resi=b.resi;const n=noteOf(cur);n.admin_note=b.adminNote;cur.note=JSON.stringify(n);
+    $('dlg').close();render()}
+  catch(e){if(e.auth){$('dlg').close();show(false)}else $('saveErr').textContent=e.message}
+  finally{$('save').disabled=false}
+};
+$('cancel').onclick=()=>$('dlg').close();
+$('refresh').onclick=load;$('q').oninput=render;$('fStatus').onchange=render;
+$('logout').onclick=async()=>{await api('/api/admin-login',{method:'DELETE'});show(false)};
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';
+  try{await post('/api/admin-login',{password:$('pw').value});$('pw').value='';load()}catch(err){$('loginErr').textContent=err.message}};
+STATUSES.forEach(s=>$('fStatus').append(new Option(s,s)));
+load();
+</script>
+</body>
+</html>
