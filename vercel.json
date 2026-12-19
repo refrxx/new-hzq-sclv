@@ -36,6 +36,7 @@
         { "source": "/produk.html", "destination": "/shop", "permanent": true }
     ],
     "rewrites": [
+        { "source": "/api/get-resi", "destination": "/api/track-resi?mode=resi" },
         { "source": "/p/:id", "destination": "/api/p?id=:id" }
     ]
 }

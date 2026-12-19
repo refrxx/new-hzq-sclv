@@ -80,7 +80,7 @@ function noteOf(o){try{return JSON.parse(o.note||'{}')}catch(e){return {}}}
 function fmtDate(v){return v?new Date(v).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'-'}
 
 async function load(){
-  try{orders=(await api('/api/admin-orders')).orders;show(true);render()}
+  try{orders=(await api('/api/admin')).orders;show(true);render()}
   catch(e){if(e.auth)show(false);else alert(e.message)}
 }
 
@@ -115,7 +115,7 @@ function open(o){
 
 $('save').onclick=async()=>{
   const b={orderId:cur.order_id,status:$('status').value,resi:$('resi').value,adminNote:$('anote').value};
-  try{$('save').disabled=true;await post('/api/admin-orders',b);
+  try{$('save').disabled=true;await post('/api/admin',b);
     cur.status=b.status;cur.resi=b.resi;const n=noteOf(cur);n.admin_note=b.adminNote;cur.note=JSON.stringify(n);
     $('dlg').close();render()}
   catch(e){if(e.auth){$('dlg').close();show(false)}else $('saveErr').textContent=e.message}
@@ -123,9 +123,9 @@ $('save').onclick=async()=>{
 };
 $('cancel').onclick=()=>$('dlg').close();
 $('refresh').onclick=load;$('q').oninput=render;$('fStatus').onchange=render;
-$('logout').onclick=async()=>{await api('/api/admin-login',{method:'DELETE'});show(false)};
+$('logout').onclick=async()=>{await api('/api/admin',{method:'DELETE'});show(false)};
 $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';
-  try{await post('/api/admin-login',{password:$('pw').value});$('pw').value='';load()}catch(err){$('loginErr').textContent=err.message}};
+  try{await post('/api/admin',{action:'login',password:$('pw').value});$('pw').value='';load()}catch(err){$('loginErr').textContent=err.message}};
 STATUSES.forEach(s=>$('fStatus').append(new Option(s,s)));
 load();
 </script>
